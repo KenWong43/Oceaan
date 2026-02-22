@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心團隊 - Oceaan 香港企業出海協會</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary-color: #0077be;
+            --secondary-color: #004c6e;
+            --accent-color: #ff7f00;
+            --light-color: #f0f8ff;
+            --dark-color: #0a2463;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Serif TC', serif;
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e67300;
+            transform: translateY(-2px);
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-card {
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full z-50 py-4 px-6 md:px-12 transition-all duration-300">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/55431062258d4bcd808a886610ae814c~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260220154425E1C15E687C12FF70E386&amp;rrcfp=e75484ac&amp;x-expires=1772178265&amp;x-signature=uL%2B4NpnQ40d9OJKLqw%2FJW6Yeifo%3D" alt="Oceana Logo" class="h-10">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html#about" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">關於協會</a>
+                <a href="index.html#services" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">服務項目</a>
+                <a href="all-members.html" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">會員企業</a>
+                <a href="core-team.html" class="text-blue-600 font-medium transition-colors">核心團隊</a>
+                <a href="index.html#news" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">最新動態</a>
+                <a href="index.html#contact" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">聯絡我們</a>
+            </div>
+            
+            <!-- Membership Button -->
+            <div class="hidden md:block">
+                <a href="membership.html" class="btn-accent text-white font-medium py-2 px-6 rounded-full hover:shadow-lg transition-all">加入會員</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-white w-full absolute top-full left-0 shadow-md py-4 px-6 hidden">
+            <div class="flex flex-col space-y-4">
+                <a href="index.html#about" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">關於協會</a>
+                <a href="index.html#services" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">服務項目</a>
+                <a href="all-members.html" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">會員企業</a>
+                <a href="core-team.html" class="text-blue-600 font-medium transition-colors">核心團隊</a>
+                <a href="index.html#news" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">最新動態</a>
+                <a href="index.html#contact" class="text-gray-800 hover:text-blue-600 font-medium transition-colors">聯絡我們</a>
+                <a href="membership.html" class="btn-accent text-white font-medium py-2 px-6 rounded-full hover:shadow-lg transition-all text-center mt-2">加入會員</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section flex items-center justify-center relative overflow-hidden bg-blue-900 py-24">
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="hero-content text-center text-white max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">核心團隊</h1>
+                <div class="w-24 h-1 bg-blue-300 mx-auto mb-6"></div>
+                <p class="text-xl md:text-2xl mb-10 leading-relaxed">我們的團隊由業內資深專業人士組成，擁有豐富的國際商業經驗和專業知識。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Team Section -->
+    <section id="team" class="py-20 bg-white">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">排名不分先後</h2>
+            </div>
+            
+            <!-- Chairman & Vice Chairpersons -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-center text-gray-800">主席團 <br><span class="text-xl font-normal text-gray-600">Chairman &amp; Vice Chairpersons</span></h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Founder & Chairman -->
+                    <div class="bg-blue-50 rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">創會會長 &amp; 主席</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">麥仲康先生</h5>
+                        <p class="text-gray-600 mb-2">Founder &amp; Chairman</p>
+                        <p class="text-gray-600 mb-2">Mr. Mak Chung Hong, Tommy</p>
+                        <p class="text-gray-500 text-sm">MiNED, MHKIoD, MSc(Marketing)</p>
+                    </div>
+                    
+                    <!-- Founding Vice Chairman & Treasurer -->
+                    <div class="bg-blue-50 rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">創會副主席 &amp; 司庫</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">吳俊陵先生</h5>
+                        <p class="text-gray-600 mb-2">Founding Vice Chairman &amp; Treasurer</p>
+                        <p class="text-gray-600 mb-2">Mr. Ng Chun Ling, Bradly</p>
+                        <p class="text-gray-500 text-sm">MBA, MCIM</p>
+                        <p class="text-gray-500 text-sm">Director of POD Technology Ltd.</p>
+                    </div>
+                    
+                    <!-- Founding Vice Chairman & Secretary -->
+                    <div class="bg-blue-50 rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">創會副主席 &amp; 秘書</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">鍾凌峰先生</h5>
+                        <p class="text-gray-600 mb-2">Founding Vice Chairman &amp; Secretary</p>
+                        <p class="text-gray-600 mb-2">Mr. Chung Ling Fung, Chris</p>
+                        <p class="text-gray-500 text-sm">Director of Tao Heung Group - Operations &amp; Overseas</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Professional Advisory Board -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-center text-gray-800">專業顧問團 <br><span class="text-xl font-normal text-gray-600">Professional Advisory Board</span></h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Financial Advisor -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">財務顧問</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">馮國良先生</h5>
+                        <p class="text-gray-600 mb-2">Financial Advisor</p>
+                        <p class="text-gray-600 mb-2">Mr. Fung K.L., Andy</p>
+                        <p class="text-gray-500 text-sm">FCPA(practising), CTA, FHKICPA, FCCA, FTIHK, MSc, BA(Hons)</p>
+                    </div>
+                    
+                    <!-- Legal Advisor -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">法律顧問</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">楊駿宏先生</h5>
+                        <p class="text-gray-600 mb-2">Legal Advisor</p>
+                        <p class="text-gray-600 mb-2">Mr. Yeung Chun Wang, Sonny</p>
+                        <p class="text-gray-500 text-sm">LLB, LLM</p>
+                    </div>
+                    
+                    <!-- Strategic Advisor 1 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">戰略顧問</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">袁念祖先生</h5>
+                        <p class="text-gray-600 mb-2">Strategic Advisor</p>
+                        <p class="text-gray-600 mb-2">Mr. Yuen, Joseph</p>
+                        <p class="text-gray-500 text-sm">Chairman of Hong Kong Federation of E-Commerce</p>
+                    </div>
+                    
+                    <!-- Strategic Advisor 2 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h4 class="text-xl font-bold mb-2 text-gray-800">戰略顧問</h4>
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">錢雋永先生</h5>
+                        <p class="text-gray-600 mb-2">Strategic Advisor</p>
+                        <p class="text-gray-600 mb-2">Mr. Chin, Chun Wing</p>
+                        <p class="text-gray-500 text-sm">Chairman of Hong Kong Bar &amp; Club Association</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Creative / Technology Advisors -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-center text-gray-800">創意 / 科技顧問 <br><span class="text-xl font-normal text-gray-600">Creative / Technology Advisors</span></h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Advisor 1 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">王世傑先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Wong Sai Kit, Ken</p>
+                        <p class="text-gray-500 text-sm">Co-Founder of YAYABABY</p>
+                    </div>
+                    
+                    <!-- Advisor 2 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">張偉文先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Cheung Wai Man, German</p>
+                        <p class="text-gray-500 text-sm">Founder &amp; Solution Director of</p>
+                        <p class="text-gray-500 text-sm">Market Trend Interactive Solution Ltd.</p>
+                    </div>
+                    
+                    <!-- Advisor 3 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">尹子龍先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Wan Tsz Lung, William</p>
+                        <p class="text-gray-500 text-sm">SHKIM, ProM, Vice Chairperson of HKIM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Membership & Administration Committee -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-center text-gray-800">會員及行政委員會 <br><span class="text-xl font-normal text-gray-600">Membership &amp; Administration Committee</span></h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Committee Member 1 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">陳英偉先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Chan Ying Wai, Jeff</p>
+                        <p class="text-gray-500 text-sm">Sales Director of Freshco Co., Ltd.</p>
+                    </div>
+                    
+                    <!-- Committee Member 2 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">鄧英杰先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Tang Ying Kit, Jordon</p>
+                        <p class="text-gray-500 text-sm">Co-Founder of AIEDUHK</p>
+                    </div>
+                    
+                    <!-- Committee Member 3 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">黃家裕先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Wong Ka Yu, Stanley</p>
+                        <p class="text-gray-500 text-sm">General Manager - International Business of</p>
+                        <p class="text-gray-500 text-sm">Tam Jai International Co., Ltd.</p>
+                    </div>
+                    
+                    <!-- Committee Member 4 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">陳哲寧先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Daniel Chan</p>
+                        <p class="text-gray-500 text-sm">Founder &amp; CEO of</p>
+                        <p class="text-gray-500 text-sm">Interera Exhibition &amp; Advertisment Co., Ltd.</p>
+                    </div>
+                    
+                    <!-- Committee Member 5 -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">黃兆文先生</h5>
+                        <p class="text-gray-600 mb-2">Mr. Wong Siu Man, Ken</p>
+                        <p class="text-gray-500 text-sm">Founder of Prophecy Marketing Int. Ltd.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Secretariat -->
+            <div>
+                <h3 class="text-2xl font-bold mb-8 text-center text-gray-800">秘書處 <br><span class="text-xl font-normal text-gray-600">Secretariat</span></h3>
+                
+                <div class="max-w-md mx-auto">
+                    <div class="bg-blue-50 rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                        <h5 class="text-lg font-semibold mb-4 text-blue-600">陳善雯小姐</h5>
+                        <p class="text-gray-600 mb-2">Ms. Chan Shing Man, Simmone</p>
+                        <p class="text-gray-500 text-sm">Contact Number: +852 9643 9617</p>
+                        <p class="text-gray-500 text-sm">Email: info@oceaan.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-blue-50">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800">加入我們的專業網絡</h2>
+            <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">與香港優秀企業一起，拓展國際市場，實現業務全球化。</p>
+            <a href="membership.html" class="btn-accent text-white font-medium py-3 px-8 rounded-full hover:shadow-lg transition-all text-lg inline-block">立即加入會員</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d4fc9a3e1db544a68525a2c508286851~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260220154442B24368C6D12C6670D9CB&amp;rrcfp=e75484ac&amp;x-expires=1772178283&amp;x-signature=8uxsq36Z6xC7VVloa9%2BMyz4HvEg%3D" alt="Oceana Logo" class="h-10 mb-6">
+                    <p class="text-gray-400 mb-6">香港企業海外業務拓展協會（Oceaan）致力於協助香港企業拓展國際市場，提升品牌國際知名度。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">快速鏈接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html#about" class="text-gray-400 hover:text-white transition-colors">關於協會</a></li>
+                        <li><a href="index.html#services" class="text-gray-400 hover:text-white transition-colors">服務項目</a></li>
+                        <li><a href="all-members.html" class="text-gray-400 hover:text-white transition-colors">會員企業</a></li>
+                        <li><a href="core-team.html" class="text-gray-400 hover:text-white transition-colors">核心團隊</a></li>
+                        <li><a href="index.html#news" class="text-gray-400 hover:text-white transition-colors">最新動態</a></li>
+                        <li><a href="index.html#contact" class="text-gray-400 hover:text-white transition-colors">聯絡我們</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">資源中心</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors"></a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors"></a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">國際市場動態</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">出海指南</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">成功案例</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">活動日程</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">訂閱通訊</h4>
+                    <p class="text-gray-400 mb-4">訂閱我們的電子通訊，獲取最新的國際市場資訊和協會動態。</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="您的電子郵箱" class="px-4 py-2 w-full rounded-l-lg focus:outline-none text-gray-800">
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-gray-400 text-sm">訂閱即表示您同意我們的私隱政策並願意接收我們的最新資訊。</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2026 香港企業海外業務拓展協會. 保留所有權利.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">私隱政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">服務條款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie政策</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // GSAP Animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Register ScrollTrigger plugin
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero section animations
+            gsap.from('.hero-content h1', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: 0.5
+            });
+            
+            gsap.from('.hero-content .w-24', {
+                width: 0,
+                duration: 1,
+                delay: 0.8
+            });
+            
+            gsap.from('.hero-content p', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 1.1
+            });
+            
+            // Team sections animations
+            const sections = document.querySelectorAll('#team > div:not(.text-center)');
+            sections.forEach(section => {
+                gsap.from(section.querySelector('h3'), {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 80%'
+                    },
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8
+                });
+                
+                gsap.from(section.querySelectorAll('.bg-blue-50, .bg-white'), {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 70%'
+                    },
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    stagger: 0.1
+                });
+            });
+        });
+    </script>
+</body>
+</html>
